@@ -23,7 +23,12 @@ public final class Calculator {
         return a * b;
     }
 
-    /** Хоёр тооны хуваалт. */
+    /**
+     * Бүхэл тоон хуваалт: Java-гийн {@code /} операторын адил 0 руу таслана,
+     * жишээ нь {@code divide(-7, 2) == -3}.
+     *
+     * @throws IllegalArgumentException b == 0 үед
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
