@@ -89,4 +89,29 @@ class CalculatorTest {
         assertEquals(9, calc.divide(9, 1));
         assertEquals(-9, calc.divide(9, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн тохиолдол")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(50, 200), 1e-9);
+        assertEquals(150.0, calc.percentOf(3, 2), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: бүхэл биш үр дүн (бүхэл хуваалт биш)")
+    void percentOfFractionalResult() {
+        assertEquals(33.333333333, calc.percentOf(1, 3), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг тоо")
+    void percentOfNegative() {
+        assertEquals(-50.0, calc.percentOf(-1, 2), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: b == 0 үед 0 буцаана")
+    void percentOfZeroDenominatorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
+    }
 }
